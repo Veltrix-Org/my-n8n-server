@@ -1,0 +1,174 @@
+{
+  "name": "Telegram Form Submission - Admin Notification",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "*"
+        ],
+        "additionalFields": {}
+      },
+      "id": "14a57fd5-3617-477a-9f53-05aad1a0d5b0",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -80,
+        144
+      ],
+      "webhookId": "5af94640-9c48-47e1-93d0-063cec67f3b4",
+      "credentials": {
+        "telegramApi": {
+          "id": "XOHFJZeV3jdIdi3w",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "55582d9c-f54d-4bd3-84f9-cbbb05c44048",
+              "name": "name",
+              "value": "={{ $json.message.from.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "3805900b-1abf-458f-b5fa-31bd981d0106",
+              "name": "username",
+              "value": "={{ $json.message.from.username || 'No username' }}",
+              "type": "string"
+            },
+            {
+              "id": "7ba46e97-b3b8-421e-b970-f3d537cac003",
+              "name": "chat_id",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "1a707cc8-cb6a-4a82-b0ac-e23cead0e04f",
+              "name": "user_message",
+              "value": "={{ $json.message.text || '[Non-text message]' }}",
+              "type": "string"
+            },
+            {
+              "id": "56989815-ede3-4e86-99fc-84b69ac4701d",
+              "name": "date",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "67d0446a-0d61-4838-b884-aa343785587d",
+      "name": "Format Submission",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        144,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "-5582196038.",
+        "text": "=📩 NEW FORM SUBMISSION\n\n👤 Name: {{ $json.name }}\n🔗 Username: @{{ $json.username }}\n🆔 Telegram ID: {{ $json.chat_id }}\n\n💬 Message:\n{{ $json.user_message }}\n\n📅 Received: {{ $json.date }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "d40fb553-323b-46b3-afd0-409c5407fa9c",
+      "name": "Notify Admin",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        144
+      ],
+      "webhookId": "d878b686-1072-47a5-a29e-4cf6a9d2d879",
+      "credentials": {
+        "telegramApi": {
+          "id": "dzzEDfjEBgcdwwne",
+          "name": "Admin Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "=798664078",
+        "text": "=👋 Hello {{ $json.name }}!\n\nThank you for contacting us. Your message has been received successfully. Our team will review it and get back to you soon. ✅",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "3e2d6c6d-556c-4120-bf4c-d9ae13899cad",
+      "name": "Reply to User",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        592,
+        144
+      ],
+      "webhookId": "0bf1d74c-28e5-4da2-9f2c-d2ad9b12478f",
+      "credentials": {
+        "telegramApi": {
+          "id": "dzzEDfjEBgcdwwne",
+          "name": "Admin Bot"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Submission": {
+      "main": [
+        [
+          {
+            "node": "Notify Admin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Admin": {
+      "main": [
+        [
+          {
+            "node": "Reply to User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "7287597c-4ac2-4169-84c3-dd125fd19ecf",
+  "meta": {
+    "templateId": "9984",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "76d67458e21734d06cd77d6e86fefc7665dbcd03fa371439845dd2a7afa367f4"
+  },
+  "nodeGroups": [],
+  "id": "QF2ib3v0hd3OFq8C",
+  "tags": []
+}
